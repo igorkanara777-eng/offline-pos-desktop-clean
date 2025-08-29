@@ -1,0 +1,51 @@
+{
+  "name": "offline-pos-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "main": "electron/main.js",
+  "type": "commonjs",
+  "scripts": {
+    "dev": "vite",
+    "build:ui": "vite build",
+    "install-app-deps": "electron-builder install-app-deps",
+    "build:win": "electron-builder --win --x64 -p never"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.5.0"
+  },
+  "devDependencies": {
+    "electron": "31.7.7",
+    "electron-builder": "24.13.3",
+    "typescript": "^5.5.4",
+    "vite": "5.4.19",
+    "@types/node": "^20.11.30"
+  },
+  "build": {
+    "appId": "ru.yourcompany.offlinepos",
+    "productName": "Offline POS",
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    },
+    "files": [
+      "dist/**",
+      "electron/**",
+      "node_modules/**",
+      "package.json"
+    ],
+    "extraMetadata": { "main": "electron/main.js" },
+    "asarUnpack": ["node_modules/better-sqlite3/**/*"],
+    "win": {
+      "target": [
+        { "target": "nsis", "arch": ["x64"] },
+        { "target": "portable", "arch": ["x64"] }
+      ],
+      "artifactName": "Offline-POS-Setup-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": false
+    }
+  }
+}
